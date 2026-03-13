@@ -1,0 +1,98 @@
+<!--组织设置页面-->
+<view class="container">
+  <!-- 头部渐变区域 -->
+  <view class="header">
+    <text class="header-title">组织设置</text>
+    <text class="header-subtitle">管理您的组织和部门信息</text>
+  </view>
+
+  <!-- 首次使用提示 -->
+  <view wx:if="{{!hasOrg}}" class="first-use-tip">
+    <view class="tip-icon">🏢</view>
+    <view class="tip-title">欢迎使用</view>
+    <view class="tip-desc">请先创建您的组织，然后添加部门信息</view>
+    <button class="create-org-btn" bindtap="onCreateOrg">创建组织</button>
+  </view>
+
+  <!-- 组织选择区域 -->
+  <view wx:if="{{hasOrg}}" class="org-selector">
+    <view class="current-org" bindtap="toggleOrgList">
+      <view class="org-info">
+        <view class="org-name">{{currentOrgName}}</view>
+        <view class="org-label">当前组织</view>
+      </view>
+      <view class="switch-icon">{{showOrgList ? '▲' : '▼'}}</view>
+    </view>
+
+    <!-- 组织列表（展开时显示） -->
+    <view wx:if="{{showOrgList}}" class="org-list-container">
+      <view class="org-list-header">
+        <text>我的组织 ({{orgList.length}})</text>
+        <button class="create-org-mini-btn" bindtap="onCreateOrg">+ 新建</button>
+      </view>
+      
+      <view class="org-list">
+        <view 
+          class="org-list-item {{item._id === currentOrgId ? 'active' : ''}}" 
+          wx:for="{{orgList}}" 
+          wx:key="_id"
+          bindtap="onSwitchOrg"
+          data-id="{{item._id}}">
+          <view class="org-item-info">
+            <view class="org-item-name">{{item.name}}</view>
+            <view class="org-item-meta">{{item.departments.length}} 个部门</view>
+          </view>
+          <view wx:if="{{item._id === currentOrgId}}" class="active-badge">✓</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 组织信息卡片 -->
+  <view wx:if="{{hasOrg}}" class="org-card">
+    <view class="org-header">
+      <view class="org-title-row">
+        <view class="org-display-name">{{currentOrgName}}</view>
+        <button class="edit-org-btn" bindtap="onEditOrgName">编辑</button>
+      </view>
+    </view>
+
+    <!-- 部门管理区域 -->
+    <view class="department-section">
+      <!-- 统计信息 -->
+      <view class="stats-info">
+        <view class="stat-item">
+          <view class="stat-value">{{currentDepartments.length}}</view>
+          <view class="stat-label">部门数量</view>
+        </view>
+      </view>
+
+      <!-- 区域标题 -->
+      <view class="section-title">部门管理</view>
+
+      <!-- 部门列表 -->
+      <view wx:if="{{currentDepartments.length > 0}}" class="department-list">
+        <view class="department-item" wx:for="{{currentDepartments}}" wx:key="index">
+          <view class="department-name">{{item}}</view>
+          <button class="delete-btn" bindtap="onDeleteDepartment" data-name="{{item}}">删除</button>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:else class="empty-state">
+        <view class="empty-icon">📋</view>
+        <view class="empty-text">暂无部门，点击下方按钮添加</view>
+      </view>
+
+      <!-- 添加按钮 -->
+      <button class="add-btn" bindtap="onAddDepartment">
+        <text>+ 添加部门</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

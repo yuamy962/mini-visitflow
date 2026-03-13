@@ -1,0 +1,84 @@
+<!--管理后台页面-->
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-item">
+      <view class="stats-label">今日访客</view>
+      <view class="stats-number">{{visitorCount}}</view>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item">
+      <text class="filter-label">查询日期</text>
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <view class="date-picker">
+          <text>{{selectedDate}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <view class="filter-actions">
+      <button class="btn-today" bindtap="onTodayTap">今天</button>
+      <button class="btn-refresh" bindtap="onRefresh">刷新</button>
+      <button class="btn-export" bindtap="onExport">导出</button>
+    </view>
+  </view>
+
+  <!-- 访客列表 -->
+  <view class="visitor-list">
+    <view wx:if="{{loading}}" class="loading">
+      <text class="loading-icon">⏳</text>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{visitorList.length === 0}}" class="empty">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无访客记录</text>
+      <text class="empty-hint">选择其他日期查看历史记录</text>
+    </view>
+
+    <view wx:else class="list-container">
+      <view class="list-header">
+        <text class="list-count">共 {{visitorList.length}} 条记录</text>
+      </view>
+      
+      <view class="visitor-item" wx:for="{{visitorList}}" wx:key="_id">
+        <view class="item-header">
+          <view class="visitor-info">
+            <text class="visitor-name">{{item.name}}</text>
+            <text class="visitor-phone">{{item.phone}}</text>
+          </view>
+          <view class="time-badge">{{item.submitTimeStr}}</view>
+        </view>
+        
+        <view class="item-content">
+          <view class="info-item">
+            <text class="info-icon">🏢</text>
+            <view class="info-text">
+              <text class="info-label">被访部门</text>
+              <text class="info-value">{{item.department}}</text>
+            </view>
+          </view>
+          
+          <view class="info-item">
+            <text class="info-icon">📝</text>
+            <view class="info-text">
+              <text class="info-label">拜访事由</text>
+              <text class="info-value">{{item.reason}}</text>
+            </view>
+          </view>
+          
+          <view class="info-item">
+            <text class="info-icon">⏰</text>
+            <view class="info-text">
+              <text class="info-label">到访时段</text>
+              <text class="info-value">{{item.arrivalTime}} - {{item.leaveTime}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

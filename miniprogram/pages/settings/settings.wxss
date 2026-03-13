@@ -1,0 +1,395 @@
+/* 组织设置页面样式 - 优化版 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding-bottom: 40rpx;
+}
+
+/* ========== 头部区域 ========== */
+.header {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 50rpx 40rpx 40rpx;
+  color: white;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.header-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 26rpx;
+  opacity: 0.95;
+  letter-spacing: 1rpx;
+}
+
+/* ========== 首次使用提示 ========== */
+.first-use-tip {
+  background: white;
+  margin: 40rpx 30rpx;
+  padding: 60rpx 40rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
+  text-align: center;
+  animation: fadeIn 0.4s ease-in;
+}
+
+.tip-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  line-height: 1;
+}
+
+.tip-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.tip-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 50rpx;
+  padding: 0 20rpx;
+}
+
+.create-org-btn {
+  width: 80%;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.35);
+}
+
+/* ========== 组织选择器 ========== */
+.org-selector {
+  margin: 40rpx 30rpx 20rpx;
+  background: white;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-in;
+}
+
+.current-org {
+  padding: 35rpx 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.org-info {
+  flex: 1;
+}
+
+.org-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.org-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.switch-icon {
+  font-size: 32rpx;
+  color: white;
+  font-weight: bold;
+  margin-left: 20rpx;
+  transition: transform 0.3s;
+}
+
+/* 组织列表容器 */
+.org-list-container {
+  background: #f8f9ff;
+  border-top: 1rpx solid rgba(102, 126, 234, 0.1);
+}
+
+.org-list-header {
+  padding: 30rpx 40rpx 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.create-org-mini-btn {
+  padding: 8rpx 20rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  border: none;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.org-list {
+  padding: 0 30rpx 30rpx;
+}
+
+.org-list-item {
+  background: white;
+  padding: 30rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+  border: 2rpx solid transparent;
+}
+
+.org-list-item.active {
+  border-color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+}
+
+.org-list-item:active {
+  transform: scale(0.98);
+}
+
+.org-item-info {
+  flex: 1;
+}
+
+.org-item-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.org-item-meta {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.active-badge {
+  font-size: 32rpx;
+  color: #667eea;
+  font-weight: bold;
+  margin-left: 20rpx;
+}
+
+/* ========== 组织信息卡片 ========== */
+.org-card {
+  background: white;
+  margin: 20rpx 30rpx 40rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-in;
+}
+
+.org-header {
+  padding: 40rpx;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.org-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.org-display-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 1rpx;
+  flex: 1;
+}
+
+.edit-org-btn {
+  padding: 12rpx 30rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  border: none;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+/* ========== 部门管理区域 ========== */
+.department-section {
+  padding: 40rpx 30rpx;
+}
+
+/* 统计信息 */
+.stats-info {
+  display: flex;
+  justify-content: center;
+  padding: 35rpx;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 10rpx;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #888;
+}
+
+/* 区域标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: '';
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin-right: 15rpx;
+  border-radius: 3rpx;
+}
+
+/* ========== 部门列表 ========== */
+.department-list {
+  margin-bottom: 30rpx;
+}
+
+.department-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 28rpx;
+  background: #fafbfc;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  transition: all 0.3s;
+  border: 2rpx solid #f0f0f0;
+}
+
+.department-item:active {
+  background: #f0f2f5;
+  transform: scale(0.98);
+}
+
+.department-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+  letter-spacing: 1rpx;
+}
+
+.delete-btn {
+  padding: 12rpx 30rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  color: white;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  border: none;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+  transition: all 0.3s;
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 107, 0.3);
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 30rpx;
+  background: #fafbfc;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  letter-spacing: 0.5rpx;
+}
+
+/* ========== 添加按钮 ========== */
+.add-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(102, 126, 234, 0.35);
+  transition: all 0.3s;
+}
+
+.add-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 15rpx rgba(102, 126, 234, 0.35);
+}
+
+/* ========== 加载状态 ========== */
+.loading {
+  text-align: center;
+  padding: 80rpx;
+  color: white;
+  font-size: 28rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ========== 动画效果 ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

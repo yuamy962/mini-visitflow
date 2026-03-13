@@ -1,0 +1,103 @@
+<!--访客登记页面-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">访客登记</text>
+    <text class="subtitle">欢迎您的到访</text>
+  </view>
+
+  <!-- 登记表单 -->
+  <view class="form">
+    <!-- 访客姓名 -->
+    <view class="form-item">
+      <text class="label">访客姓名 <text class="required">*</text></text>
+      <input 
+        class="input" 
+        placeholder="请输入您的姓名" 
+        value="{{formData.name}}"
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <!-- 手机号码 -->
+    <view class="form-item">
+      <text class="label">手机号码 <text class="required">*</text></text>
+      <input 
+        class="input" 
+        type="number"
+        maxlength="11"
+        placeholder="请输入您的手机号" 
+        value="{{formData.phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <!-- 被访部门 -->
+    <view class="form-item">
+      <text class="label">被访部门 <text class="required">*</text></text>
+      <picker 
+        mode="selector" 
+        range="{{departments}}" 
+        value="{{departmentIndex}}"
+        bindchange="onDepartmentChange"
+      >
+        <view class="picker">
+          {{departmentIndex >= 0 ? departments[departmentIndex] : '请选择被访部门'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 拜访事由 -->
+    <view class="form-item">
+      <text class="label">拜访事由 <text class="required">*</text></text>
+      <textarea 
+        class="textarea" 
+        placeholder="请简要说明拜访事由" 
+        value="{{formData.reason}}"
+        bindinput="onReasonInput"
+        maxlength="200"
+      />
+      <text class="char-count">{{formData.reason.length}}/200</text>
+    </view>
+
+    <!-- 预计到访时间 -->
+    <view class="form-item">
+      <text class="label">预计到访时间 <text class="required">*</text></text>
+      <picker 
+        mode="selector" 
+        range="{{arrivalTimeList}}" 
+        value="{{arrivalTimeIndex}}"
+        bindchange="onArrivalTimeChange"
+      >
+        <view class="picker">
+          {{arrivalTimeIndex >= 0 ? arrivalTimeList[arrivalTimeIndex] : '请选择到访时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 预计离开时间 -->
+    <view class="form-item">
+      <text class="label">预计离开时间 <text class="required">*</text></text>
+      <picker 
+        mode="selector" 
+        range="{{leaveTimeList}}" 
+        value="{{leaveTimeIndex}}"
+        bindchange="onLeaveTimeChange"
+      >
+        <view class="picker">
+          {{leaveTimeIndex >= 0 ? leaveTimeList[leaveTimeIndex] : '请选择离开时间'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}">
+      {{submitting ? '提交中...' : '提交登记'}}
+    </button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer">
+    <text class="footer-text">请如实填写信息，感谢您的配合</text>
+  </view>
+</view>

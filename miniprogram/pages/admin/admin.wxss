@@ -1,0 +1,288 @@
+/* 管理后台页面样式 - 超简洁稳定版 */
+
+/* 容器 - 覆盖全局样式 */
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 40rpx;
+  display: block !important;
+  align-items: initial !important;
+  box-sizing: border-box;
+}
+
+/* 统计卡片 */
+.stats-card {
+  margin: 24rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.2);
+}
+
+.stats-item {
+  text-align: center;
+}
+
+.stats-label {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.stats-number {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #ffffff;
+  display: block;
+}
+
+/* 筛选栏 - 使用最简单的布局 */
+.filter-bar {
+  margin: 24rpx;
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.filter-item {
+  margin-bottom: 28rpx;
+}
+
+.filter-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.date-picker {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 28rpx;
+  font-size: 30rpx;
+  color: #333;
+  display: block;
+}
+
+.date-picker text {
+  display: inline-block;
+}
+
+.picker-arrow {
+  color: #999;
+  font-size: 24rpx;
+  margin-left: 16rpx;
+}
+
+/* 按钮组 - 使用最基础的布局 */
+.filter-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-today,
+.btn-refresh,
+.btn-export {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: center;
+  padding: 24rpx 16rpx;
+  border-radius: 12rpx;
+}
+
+.btn-today {
+  background: #f0f2ff;
+  color: #667eea;
+  border: 2rpx solid #d0d5ff;
+}
+
+.btn-refresh {
+  background: #f8f9fa;
+  color: #666;
+  border: 2rpx solid #e5e7eb;
+}
+
+.btn-export {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-today::after,
+.btn-refresh::after,
+.btn-export::after {
+  border: none;
+}
+
+/* 访客列表 */
+.visitor-list {
+  padding: 0 24rpx;
+}
+
+/* 加载 */
+.loading {
+  text-align: center;
+  padding: 120rpx 0;
+}
+
+.loading-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  display: block;
+  animation: rotate 2s linear infinite;
+}
+
+.loading-text {
+  color: #999;
+  font-size: 28rpx;
+  display: block;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  opacity: 0.3;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.empty-text {
+  color: #999;
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.empty-hint {
+  color: #bbb;
+  font-size: 24rpx;
+  display: block;
+}
+
+/* 列表 */
+.list-container {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.list-header {
+  padding: 16rpx 0;
+  margin-bottom: 12rpx;
+}
+
+.list-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 访客卡片 */
+.visitor-item {
+  background: white;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.visitor-item:active {
+  opacity: 0.95;
+}
+
+.item-header {
+  padding: 28rpx;
+  background: #fafbfc;
+  border-bottom: 1rpx solid #f0f1f3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.visitor-info {
+  flex: 1;
+}
+
+.visitor-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.visitor-phone {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+}
+
+.time-badge {
+  font-size: 24rpx;
+  color: #667eea;
+  background: white;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #e8ebff;
+  font-weight: 500;
+}
+
+/* 卡片内容 */
+.item-content {
+  padding: 24rpx 28rpx 28rpx;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+}
+
+.info-text {
+  flex: 1;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  word-break: break-all;
+  display: block;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
