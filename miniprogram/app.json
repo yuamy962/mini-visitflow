@@ -1,8 +1,8 @@
 {
   "pages": [
     "pages/admin/admin", 
-    "pages/settings/settings",
     "pages/index/index",
+    "pages/settings/settings",
     "pages/example/index"
   ],
   "window": {
