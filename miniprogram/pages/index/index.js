@@ -275,7 +275,7 @@ Page({
       // 检查返回结果
       if (result.result.success) {
         // 提交成功，获取返回的访客ID
-        const visitorId = result.result._id;
+        const visitorId = result.result.id;
         
         // 准备跳转到凭证页面的数据
         const visitorData = {
