@@ -1,7 +1,9 @@
 {
   "pages": [
-    "pages/admin/admin", 
     "pages/index/index",
+    "pages/admin/admin",
+    "pages/visitor-pass/visitor-pass",
+    "pages/scan-verify/scan-verify",
     "pages/settings/settings",
     "pages/example/index"
   ],

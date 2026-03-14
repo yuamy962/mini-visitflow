@@ -228,17 +228,28 @@ Page({
       
       // 检查返回结果
       if (result.result.success) {
-        // 提交成功
-        wx.showToast({
-          title: '登记成功',
-          icon: 'success',
-          duration: 2000
+        // 提交成功，获取返回的访客ID
+        const visitorId = result.result._id;
+        
+        // 准备跳转到凭证页面的数据
+        const visitorData = {
+          _id: visitorId,
+          name: submitData.name,
+          phone: submitData.phone,
+          department: submitData.department,
+          reason: submitData.reason,
+          arrivalTime: submitData.arrivalTime,
+          leaveTime: submitData.leaveTime,
+          submitTime: submitData.submitTime
+        };
+        
+        // 跳转到访客凭证页面
+        wx.navigateTo({
+          url: `/pages/visitor-pass/visitor-pass?visitorData=${encodeURIComponent(JSON.stringify(visitorData))}`
         });
         
-        // 延迟重置表单
-        setTimeout(() => {
-          this.resetForm();
-        }, 2000);
+        // 重置表单
+        this.resetForm();
       } else {
         // 提交失败
         wx.showToast({

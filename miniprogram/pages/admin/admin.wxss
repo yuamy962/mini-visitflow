@@ -116,6 +116,40 @@
   border: none;
 }
 
+/* 扫码核验按钮 */
+.scan-button-container {
+  margin: 24rpx;
+  margin-top: 0;
+}
+
+.btn-scan {
+  width: 100%;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 32rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(17, 153, 142, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-scan::after {
+  border: none;
+}
+
+.btn-scan:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.scan-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
 /* 访客列表 */
 .visitor-list {
   padding: 0 24rpx;
@@ -224,6 +258,33 @@
   font-size: 26rpx;
   color: #666;
   display: block;
+}
+
+/* 状态徽章 */
+.status-badge {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+  margin-right: 12rpx;
+}
+
+.status-pending {
+  color: #f59e0b;
+  background: #fef3c7;
+  border: 1rpx solid #fde68a;
+}
+
+.status-checked-in {
+  color: #10b981;
+  background: #d1fae5;
+  border: 1rpx solid #a7f3d0;
+}
+
+.status-checked-out {
+  color: #6b7280;
+  background: #f3f4f6;
+  border: 1rpx solid #e5e7eb;
 }
 
 .time-badge {

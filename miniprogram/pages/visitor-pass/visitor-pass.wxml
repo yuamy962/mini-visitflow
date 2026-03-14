@@ -1,0 +1,82 @@
+<!--访客电子凭证页面-->
+<view class="container">
+  <!-- 顶部背景装饰 -->
+  <view class="header-bg"></view>
+  
+  <!-- 凭证卡片 -->
+  <view class="pass-card">
+    <!-- 标题 -->
+    <view class="pass-title">
+      <text class="title-icon">✓</text>
+      <text class="title-text">访客电子凭证</text>
+    </view>
+    
+    <!-- 访客信息 -->
+    <view class="info-section">
+      <view class="info-item">
+        <text class="info-label">访客姓名</text>
+        <text class="info-value">{{visitorInfo.name}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">联系电话</text>
+        <text class="info-value">{{visitorInfo.phone}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">被访部门</text>
+        <text class="info-value">{{visitorInfo.department}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">拜访事由</text>
+        <text class="info-value">{{visitorInfo.reason}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">预计到访</text>
+        <text class="info-value">{{visitorInfo.arrivalTime}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">预计离开</text>
+        <text class="info-value">{{visitorInfo.leaveTime}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">登记时间</text>
+        <text class="info-value">{{visitorInfo.submitTimeStr}}</text>
+      </view>
+    </view>
+    
+    <!-- 二维码区域 -->
+    <view class="qrcode-section">
+      <view class="qrcode-title">访客验证码</view>
+      <canvas 
+        class="qrcode-canvas" 
+        canvas-id="qrcode" 
+        style="width: {{qrcodeSize}}px; height: {{qrcodeSize}}px;"
+      ></canvas>
+      <view class="qrcode-tip">请出示此码供门卫核验</view>
+      <view class="visitor-id">凭证编号：{{visitorInfo._id}}</view>
+    </view>
+  </view>
+  
+  <!-- 底部提示 -->
+  <view class="bottom-tips">
+    <view class="tip-item">
+      <text class="tip-icon">📱</text>
+      <text class="tip-text">请保存此页面截图备用</text>
+    </view>
+    <view class="tip-item">
+      <text class="tip-icon">⏰</text>
+      <text class="tip-text">请按预约时间到访</text>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-secondary" bindtap="onSaveImage">保存凭证</button>
+    <button class="btn-primary" bindtap="onBackHome">返回首页</button>
+  </view>
+</view>

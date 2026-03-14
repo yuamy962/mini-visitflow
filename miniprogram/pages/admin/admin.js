@@ -1,4 +1,11 @@
 // 管理后台页面逻辑
+// 访客状态文字映射
+const STATUS_TEXT_MAP = {
+  'pending': '待入内',
+  'checked-in': '已入内',
+  'checked-out': '已离开'
+};
+
 Page({
   data: {
     visitorList: [],
@@ -41,14 +48,17 @@ Page({
       });
       
       if (result.result.success) {
-        // 格式化时间显示
+        // 格式化时间显示和状态文字
         const formattedList = result.result.data.map(item => {
           const submitTime = new Date(item.submitTime);
           const timeStr = `${String(submitTime.getHours()).padStart(2, '0')}:${String(submitTime.getMinutes()).padStart(2, '0')}`;
+          const status = item.status || 'pending';
           
           return {
             ...item,
-            submitTimeStr: timeStr
+            submitTimeStr: timeStr,
+            status: status,
+            statusText: STATUS_TEXT_MAP[status] || '待入内'
           };
         });
         
@@ -95,6 +105,58 @@ Page({
       icon: 'success',
       duration: 1000
     });
+  },
+
+  // 扫码核验
+  async onScanCode() {
+    try {
+      // 调用微信扫码API
+      const scanResult = await wx.scanCode({
+        onlyFromCamera: false,
+        scanType: ['qrCode']
+      });
+      
+      // 解析二维码内容
+      let qrData;
+      try {
+        qrData = JSON.parse(scanResult.result);
+      } catch (e) {
+        wx.showModal({
+          title: '二维码无效',
+          content: '请扫描访客凭证二维码',
+          showCancel: false,
+          confirmText: '知道了'
+        });
+        return;
+      }
+      
+      // 验证是否为访客凭证二维码
+      if (qrData.type !== 'visitor_pass' || !qrData.id) {
+        wx.showModal({
+          title: '二维码无效',
+          content: '这不是有效的访客凭证二维码',
+          showCancel: false,
+          confirmText: '知道了'
+        });
+        return;
+      }
+      
+      // 跳转到扫码核验页面
+      wx.navigateTo({
+        url: `/pages/scan-verify/scan-verify?visitorId=${qrData.id}`
+      });
+      
+    } catch (error) {
+      // 用户取消扫码时不提示错误
+      if (error.errMsg && error.errMsg.includes('cancel')) {
+        return;
+      }
+      console.error('扫码失败：', error);
+      wx.showToast({
+        title: '扫码失败，请重试',
+        icon: 'none'
+      });
+    }
   },
 
   // 导出Excel（提示功能）

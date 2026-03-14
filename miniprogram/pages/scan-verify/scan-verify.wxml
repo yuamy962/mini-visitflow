@@ -1,0 +1,97 @@
+<!--扫码核验页面-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-icon">⏳</view>
+    <view class="loading-text">正在验证...</view>
+  </view>
+
+  <!-- 验证失败 -->
+  <view wx:elif="{{!visitor}}" class="error-container">
+    <view class="error-icon">❌</view>
+    <view class="error-title">验证失败</view>
+    <view class="error-message">{{errorMessage}}</view>
+    <button class="btn-back" bindtap="onBack">返回管理后台</button>
+  </view>
+
+  <!-- 验证成功 - 显示访客信息 -->
+  <view wx:else class="verify-container">
+    <!-- 状态指示 -->
+    <view class="status-indicator status-{{visitor.status}}">
+      <view class="status-icon">{{statusIcon}}</view>
+      <view class="status-text">{{statusText}}</view>
+    </view>
+
+    <!-- 访客信息卡片 -->
+    <view class="visitor-card">
+      <view class="card-header">
+        <view class="header-title">访客信息</view>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row">
+          <view class="info-label">姓名</view>
+          <view class="info-value">{{visitor.name}}</view>
+        </view>
+        
+        <view class="info-row">
+          <view class="info-label">电话</view>
+          <view class="info-value">{{visitor.phone}}</view>
+        </view>
+        
+        <view class="info-row">
+          <view class="info-label">被访部门</view>
+          <view class="info-value">{{visitor.department}}</view>
+        </view>
+        
+        <view class="info-row">
+          <view class="info-label">拜访事由</view>
+          <view class="info-value">{{visitor.reason}}</view>
+        </view>
+        
+        <view class="info-row">
+          <view class="info-label">计划时段</view>
+          <view class="info-value">{{visitor.arrivalTime}} - {{visitor.leaveTime}}</view>
+        </view>
+        
+        <view class="info-row">
+          <view class="info-label">提交时间</view>
+          <view class="info-value">{{visitor.submitTimeStr}}</view>
+        </view>
+
+        <view wx:if="{{visitor.checkInTime}}" class="info-row">
+          <view class="info-label">入内时间</view>
+          <view class="info-value">{{visitor.checkInTimeStr}}</view>
+        </view>
+
+        <view wx:if="{{visitor.checkOutTime}}" class="info-row">
+          <view class="info-label">离开时间</view>
+          <view class="info-value">{{visitor.checkOutTimeStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button 
+        wx:if="{{visitor.status === 'pending'}}" 
+        class="btn-primary" 
+        bindtap="onCheckIn"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '处理中...' : '✓ 确认入内'}}
+      </button>
+      
+      <button 
+        wx:if="{{visitor.status === 'checked-in'}}" 
+        class="btn-secondary" 
+        bindtap="onCheckOut"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '处理中...' : '→ 确认离开'}}
+      </button>
+      
+      <button class="btn-back-outline" bindtap="onBack">返回管理后台</button>
+    </view>
+  </view>
+</view>

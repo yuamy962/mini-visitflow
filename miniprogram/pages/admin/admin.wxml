@@ -26,6 +26,14 @@
     </view>
   </view>
 
+  <!-- 扫码核验按钮 -->
+  <view class="scan-button-container">
+    <button class="btn-scan" bindtap="onScanCode">
+      <text class="scan-icon">📷</text>
+      <text>扫码核验</text>
+    </button>
+  </view>
+
   <!-- 访客列表 -->
   <view class="visitor-list">
     <view wx:if="{{loading}}" class="loading">
@@ -49,6 +57,9 @@
           <view class="visitor-info">
             <text class="visitor-name">{{item.name}}</text>
             <text class="visitor-phone">{{item.phone}}</text>
+          </view>
+          <view class="status-badge status-{{item.status || 'pending'}}">
+            {{item.statusText || '待入内'}}
           </view>
           <view class="time-badge">{{item.submitTimeStr}}</view>
         </view>
