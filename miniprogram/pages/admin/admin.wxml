@@ -74,6 +74,14 @@
           </view>
           
           <view class="info-item">
+            <text class="info-icon">👤</text>
+            <view class="info-text">
+              <text class="info-label">被访人</text>
+              <text class="info-value">{{item.contactName || '未填写'}} {{item.contactPhone || ''}}</text>
+            </view>
+          </view>
+          
+          <view class="info-item">
             <text class="info-icon">📝</text>
             <view class="info-text">
               <text class="info-label">拜访事由</text>

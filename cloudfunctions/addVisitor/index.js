@@ -10,10 +10,10 @@ const db = cloud.database();
 exports.main = async (event, context) => {
   try {
     // 获取访客数据
-    const { name, phone, department, reason, arrivalTime, leaveTime, submitTime, orgId } = event;
+    const { name, phone, department, contactName, contactPhone, reason, arrivalTime, leaveTime, submitTime, orgId } = event;
     
     // 数据验证
-    if (!name || !phone || !department || !reason || !arrivalTime || !leaveTime) {
+    if (!name || !phone || !department || !contactName || !contactPhone || !reason || !arrivalTime || !leaveTime) {
       return {
         success: false,
         message: '缺少必填字段'
@@ -29,12 +29,22 @@ exports.main = async (event, context) => {
       };
     }
     
+    // 被访人电话格式验证
+    if (!phoneReg.test(contactPhone)) {
+      return {
+        success: false,
+        message: '被访人电话格式不正确'
+      };
+    }
+    
     // 插入数据到visitors集合
     const result = await db.collection('visitors').add({
       data: {
         name: name.trim(),
         phone: phone.trim(),
         department: department,
+        contactName: contactName.trim(),
+        contactPhone: contactPhone.trim(),
         reason: reason.trim(),
         arrivalTime: arrivalTime,
         leaveTime: leaveTime,

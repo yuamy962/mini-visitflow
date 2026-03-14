@@ -29,6 +29,16 @@
       </view>
       
       <view class="info-item">
+        <text class="info-label">被访人姓名</text>
+        <text class="info-value">{{visitorInfo.contactName}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">被访人电话</text>
+        <text class="info-value">{{visitorInfo.contactPhone}}</text>
+      </view>
+      
+      <view class="info-item">
         <text class="info-label">拜访事由</text>
         <text class="info-value">{{visitorInfo.reason}}</text>
       </view>

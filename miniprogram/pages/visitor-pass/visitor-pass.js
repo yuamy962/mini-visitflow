@@ -25,6 +25,14 @@ Page({
           visitorInfo.submitTimeStr = this.formatTime(visitorInfo.submitTime);
         }
         
+        // 确保被访人信息被正确传递
+        if (!visitorInfo.contactName) {
+          visitorInfo.contactName = '未填写';
+        }
+        if (!visitorInfo.contactPhone) {
+          visitorInfo.contactPhone = '未填写';
+        }
+        
         this.setData({
           visitorInfo
         });

@@ -9,6 +9,8 @@ Page({
       name: '',
       phone: '',
       department: '',
+      contactName: '',
+      contactPhone: '',
       reason: '',
       arrivalTime: '',
       leaveTime: ''
@@ -76,6 +78,24 @@ Page({
   },
 
   /**
+   * 被访人姓名输入事件
+   */
+  onContactNameInput(e) {
+    this.setData({
+      'formData.contactName': e.detail.value
+    });
+  },
+
+  /**
+   * 被访人电话输入事件
+   */
+  onContactPhoneInput(e) {
+    this.setData({
+      'formData.contactPhone': e.detail.value
+    });
+  },
+
+  /**
    * 部门选择事件
    */
   onDepartmentChange(e) {
@@ -121,7 +141,7 @@ Page({
    * 表单验证
    */
   validateForm() {
-    const { name, phone, department, reason, arrivalTime, leaveTime } = this.data.formData;
+    const { name, phone, department, contactName, contactPhone, reason, arrivalTime, leaveTime } = this.data.formData;
     
     // 验证姓名
     if (!name || name.trim() === '') {
@@ -154,6 +174,32 @@ Page({
     if (!department) {
       wx.showToast({
         title: '请选择被访部门',
+        icon: 'none'
+      });
+      return false;
+    }
+    
+    // 验证被访人姓名
+    if (!contactName || contactName.trim() === '') {
+      wx.showToast({
+        title: '请输入被访人姓名',
+        icon: 'none'
+      });
+      return false;
+    }
+    
+    // 验证被访人电话
+    if (!contactPhone || contactPhone.trim() === '') {
+      wx.showToast({
+        title: '请输入被访人电话',
+        icon: 'none'
+      });
+      return false;
+    }
+    
+    if (!phoneReg.test(contactPhone)) {
+      wx.showToast({
+        title: '请输入正确的被访人电话',
         icon: 'none'
       });
       return false;
@@ -237,6 +283,8 @@ Page({
           name: submitData.name,
           phone: submitData.phone,
           department: submitData.department,
+          contactName: submitData.contactName,
+          contactPhone: submitData.contactPhone,
           reason: submitData.reason,
           arrivalTime: submitData.arrivalTime,
           leaveTime: submitData.leaveTime,
@@ -281,6 +329,8 @@ Page({
         name: '',
         phone: '',
         department: '',
+        contactName: '',
+        contactPhone: '',
         reason: '',
         arrivalTime: '',
         leaveTime: ''

@@ -146,6 +146,7 @@
   border: none;
   margin-top: 60rpx;
   box-shadow: 0 10rpx 30rpx rgba(102, 126, 234, 0.4);
+  text-align: center;
 }
 
 .submit-btn:active {
