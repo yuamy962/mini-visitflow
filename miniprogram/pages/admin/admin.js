@@ -1,4 +1,6 @@
 // 管理后台页面逻辑
+const auth = require('../../utils/auth');
+
 // 访客状态文字映射
 const STATUS_TEXT_MAP = {
   'pending': '待入内',
@@ -11,14 +13,26 @@ Page({
     visitorList: [],
     visitorCount: 0,
     selectedDate: '',
-    loading: false
+    loading: false,
+    isSuperAdmin: false
   },
 
   onLoad() {
+    // 检查是否为超级管理员
+    this.checkSuperAdmin();
     // 设置今天的日期
     this.setTodayDate();
     // 加载今天的访客记录
     this.loadVisitors();
+  },
+
+  // 检查是否为超级管理员
+  checkSuperAdmin() {
+    const currentUser = auth.getCurrentUser();
+    const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
+    this.setData({
+      isSuperAdmin: isSuperAdmin
+    });
   },
 
   // 设置今天的日期
@@ -157,6 +171,13 @@ Page({
         icon: 'none'
       });
     }
+  },
+
+  // 用户管理
+  onUserManage() {
+    wx.navigateTo({
+      url: '/pages/user-manage/user-manage'
+    });
   },
 
   // 导出Excel（提示功能）

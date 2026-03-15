@@ -26,11 +26,15 @@
     </view>
   </view>
 
-  <!-- 扫码核验按钮 -->
-  <view class="scan-button-container">
+  <!-- 功能按钮区 -->
+  <view class="action-buttons">
     <button class="btn-scan" bindtap="onScanCode">
       <text class="scan-icon">📷</text>
       <text>扫码核验</text>
+    </button>
+    <button wx:if="{{isSuperAdmin}}" class="btn-user-manage" bindtap="onUserManage">
+      <text class="manage-icon">👥</text>
+      <text>用户管理</text>
     </button>
   </view>
 

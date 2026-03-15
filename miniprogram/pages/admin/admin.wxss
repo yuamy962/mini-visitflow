@@ -116,19 +116,22 @@
   border: none;
 }
 
-/* 扫码核验按钮 */
-.scan-button-container {
+/* 功能按钮区 */
+.action-buttons {
   margin: 24rpx;
   margin-top: 0;
+  display: flex;
+  gap: 16rpx;
 }
 
-.btn-scan {
-  width: 100%;
+.btn-scan,
+.btn-user-manage {
+  flex: 1;
   background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
   color: white;
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: bold;
-  padding: 32rpx;
+  padding: 32rpx 24rpx;
   border-radius: 16rpx;
   box-shadow: 0 8rpx 24rpx rgba(17, 153, 142, 0.3);
   display: flex;
@@ -136,18 +139,26 @@
   justify-content: center;
 }
 
-.btn-scan::after {
+.btn-user-manage {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+.btn-scan::after,
+.btn-user-manage::after {
   border: none;
 }
 
-.btn-scan:active {
+.btn-scan:active,
+.btn-user-manage:active {
   opacity: 0.9;
   transform: scale(0.98);
 }
 
-.scan-icon {
-  font-size: 48rpx;
-  margin-right: 16rpx;
+.scan-icon,
+.manage-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
 }
 
 /* 访客列表 */

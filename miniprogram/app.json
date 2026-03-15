@@ -2,6 +2,7 @@
   "pages": [
     "pages/login/login",
     "pages/admin/admin",
+    "pages/user-manage/user-manage",
     "pages/index/index",   
     "pages/visitor-pass/visitor-pass",
     "pages/scan-verify/scan-verify",

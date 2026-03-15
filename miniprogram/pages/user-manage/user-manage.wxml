@@ -1,0 +1,174 @@
+<!--用户管理页面-->
+<view class="page-container">
+  <!-- 头部工具栏 -->
+  <view class="header-toolbar">
+    <view class="toolbar-row">
+      <text class="total-count">共 <text class="count-num">{{total}}</text> 个用户</text>
+      <text class="role-stats">（管理员 {{roleStats.admin}} 个 · 门卫 {{roleStats.guard}} 个）</text>
+    </view>
+    <view class="toolbar-row">
+      <button class="icon-btn refresh-btn" bindtap="onRefresh">
+        <text class="icon">🔄</text>
+        <text class="btn-text">刷新</text>
+      </button>
+      <button class="icon-btn add-btn" bindtap="onAddUser">
+        <text class="icon">➕</text>
+        <text class="btn-text">添加用户</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 筛选和搜索区 -->
+  <view class="filter-search-bar">
+    <view class="filter-row">
+      <view class="filter-group">
+        <picker 
+          mode="selector" 
+          range="{{roleOptions}}" 
+          range-key="name"
+          value="{{roleIndex}}"
+          bindchange="onRoleChange"
+          class="filter-picker"
+        >
+          <view class="picker-display">
+            <text class="picker-label">角色</text>
+            <text class="picker-value">{{roleOptions[roleIndex].name}}</text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="filter-group">
+        <picker 
+          mode="selector" 
+          range="{{statusOptions}}" 
+          range-key="name"
+          value="{{statusIndex}}"
+          bindchange="onStatusChange"
+          class="filter-picker"
+        >
+          <view class="picker-display">
+            <text class="picker-label">状态</text>
+            <text class="picker-value">{{statusOptions[statusIndex].name}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+    
+    <view class="search-row">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input 
+          class="search-input" 
+          placeholder="搜索昵称或手机号" 
+          value="{{keyword}}"
+          bindinput="onKeywordInput"
+          bindconfirm="onSearch"
+        />
+        <text class="clear-icon" wx:if="{{keyword}}" bindtap="onClearKeyword">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list" wx:if="{{!loading && users.length > 0}}">
+    <view class="user-item" wx:for="{{users}}" wx:key="_id">
+      <!-- 用户头像和基本信息 -->
+      <view class="user-header">
+        <image class="avatar" src="{{item.avatarUrl || '/images/icons/avatar.png'}}" mode="aspectFill" />
+        <view class="user-info">
+          <view class="user-name">{{item.nickName}}</view>
+          <view class="user-phone">{{item.phone || '未设置手机号'}}</view>
+          <view class="user-time">注册于 {{item.createTimeStr}}</view>
+        </view>
+      </view>
+
+      <!-- 角色和状态标签 -->
+      <view class="user-tags">
+        <view class="tag role-tag role-{{item.role}}">
+          {{item.roleName}}
+        </view>
+        <view class="tag status-tag status-{{item.status}}">
+          {{item.status === 'active' ? '正常' : '已禁用'}}
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="user-actions" wx:if="{{item._id !== currentUserId}}">
+        <button class="action-btn edit-btn" bindtap="onEditUser" data-user="{{item}}">
+          编辑
+        </button>
+        <button 
+          class="action-btn {{item.status === 'active' ? 'disable-btn' : 'enable-btn'}}" 
+          bindtap="onToggleStatus" 
+          data-user="{{item}}"
+        >
+          {{item.status === 'active' ? '禁用' : '启用'}}
+        </button>
+      </view>
+      <view class="user-actions" wx:else>
+        <view class="self-tag">当前账号</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && users.length === 0}}">
+    <view class="empty-icon">👤</view>
+    <view class="empty-text">暂无用户数据</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+</view>
+
+<!-- 编辑用户对话框 -->
+<view class="modal-overlay" wx:if="{{showEditModal}}" bindtap="onCloseModal">
+  <view class="modal-content" catchtap="onStopPropagation">
+    <view class="modal-header">
+      <view class="modal-title">编辑用户</view>
+      <view class="modal-close" bindtap="onCloseModal">✕</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="form-item">
+        <view class="form-label">用户昵称</view>
+        <view class="form-value">{{editUser.nickName}}</view>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">用户角色</view>
+        <picker 
+          mode="selector" 
+          range="{{allRoles}}" 
+          range-key="name"
+          value="{{editRoleIndex}}"
+          bindchange="onEditRoleChange"
+        >
+          <view class="picker-input">
+            {{allRoles[editRoleIndex].name}}
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="form-label">手机号</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入手机号（可选）" 
+          value="{{editUser.phone}}"
+          bindinput="onPhoneInput"
+          type="number"
+          maxlength="11"
+        />
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="modal-btn cancel-btn" bindtap="onCloseModal">取消</button>
+      <button class="modal-btn confirm-btn" bindtap="onConfirmEdit">确定</button>
+    </view>
+  </view>
+</view>
