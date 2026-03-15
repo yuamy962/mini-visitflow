@@ -1,0 +1,76 @@
+<!--登录页面-->
+<view class="container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration"></view>
+  
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <!-- Logo区域 -->
+    <view class="logo-section">
+      <view class="logo-icon">🔐</view>
+      <view class="app-name">访客登记系统</view>
+      <view class="app-slogan">安全 · 高效 · 可追溯</view>
+    </view>
+    
+    <!-- 欢迎文字 -->
+    <view class="welcome-text">
+      <view class="welcome-title">欢迎使用</view>
+      <view class="welcome-desc">请授权登录以继续使用</view>
+    </view>
+    
+    <!-- 登录按钮 -->
+    <button 
+      class="login-btn"
+      open-type="getUserInfo"
+      bindgetuserinfo="onGetUserInfo"
+      wx:if="{{!loading}}"
+    >
+      <view class="btn-content">
+        <view class="btn-icon">👤</view>
+        <view class="btn-text">微信授权登录</view>
+      </view>
+    </button>
+    
+    <!-- 加载状态 -->
+    <view class="loading-box" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">登录中...</view>
+    </view>
+  </view>
+  
+  <!-- 角色说明 -->
+  <view class="role-info">
+    <view class="info-title">💡 角色说明</view>
+    <view class="role-list">
+      <view class="role-item">
+        <view class="role-dot role-visitor"></view>
+        <text class="role-name">普通用户</text>
+        <text class="role-desc">填写访客登记</text>
+      </view>
+      <view class="role-item">
+        <view class="role-dot role-guard"></view>
+        <text class="role-name">门卫</text>
+        <text class="role-desc">扫码核验访客</text>
+      </view>
+      <view class="role-item">
+        <view class="role-dot role-admin"></view>
+        <text class="role-name">管理员</text>
+        <text class="role-desc">管理访客记录</text>
+      </view>
+      <view class="role-item">
+        <view class="role-dot role-super"></view>
+        <text class="role-name">超级管理员</text>
+        <text class="role-desc">用户权限管理</text>
+      </view>
+    </view>
+    <view class="info-footer">
+      首次登录默认为普通用户，如需其他角色请联系管理员
+    </view>
+  </view>
+  
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <text class="tip-icon">🔒</text>
+    <text class="tip-text">您的信息将被安全保护</text>
+  </view>
+</view>
