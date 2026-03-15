@@ -49,6 +49,7 @@ exports.main = async (event, context) => {
         arrivalTime: arrivalTime,
         leaveTime: leaveTime,
         submitTime: submitTime || Date.now(),
+        status: 'pending', // 默认状态为待入内
         orgId: orgId || 'default',
         createTime: db.serverDate() // 服务器时间
       }

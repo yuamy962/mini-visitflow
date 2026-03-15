@@ -74,9 +74,17 @@ Page({
         const status = visitor.status || 'pending';
         const statusConfig = STATUS_CONFIG[status];
         
+        // 调试信息
+        console.log('访客状态信息：', {
+          status: visitor.status,
+          computedStatus: status,
+          statusConfig: statusConfig
+        });
+        
         this.setData({
           visitor: {
             ...visitor,
+            status: status, // 确保status字段存在
             submitTimeStr,
             checkInTimeStr,
             checkOutTimeStr
@@ -85,6 +93,9 @@ Page({
           statusIcon: statusConfig.icon,
           statusText: statusConfig.text
         });
+        
+        // 再次确认数据
+        console.log('setData后的visitor.status:', this.data.visitor.status);
       } else {
         this.setData({
           loading: false,
