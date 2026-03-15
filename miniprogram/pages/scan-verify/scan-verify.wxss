@@ -242,3 +242,83 @@
 .btn-back-outline::after {
   border: none;
 }
+
+/* 按钮组样式 */
+.button-group {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.btn-success {
+  flex: 1;
+  padding: 36rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  box-shadow: 0 8rpx 24rpx rgba(17, 153, 142, 0.3);
+}
+
+.btn-success::after {
+  border: none;
+}
+
+.btn-success[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}
+
+.btn-reject {
+  flex: 1;
+  padding: 36rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+  color: white;
+  box-shadow: 0 8rpx 24rpx rgba(214, 48, 49, 0.3);
+}
+
+.btn-reject::after {
+  border: none;
+}
+
+.btn-reject[disabled] {
+  background: #ccc;
+  box-shadow: none;
+}
+
+/* 已拒绝提示 */
+.rejected-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #ffe5e5 0%, #ffd1d1 100%);
+  border-radius: 16rpx;
+  border: 2rpx solid #ff7675;
+  margin-bottom: 20rpx;
+}
+
+.rejected-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.rejected-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #d63031;
+}
+
+/* 添加rejected状态样式 */
+.status-rejected {
+  background: linear-gradient(135deg, #ffe5e5 0%, #ffd1d1 100%);
+  border: 2rpx solid #d63031;
+}
+
+.status-rejected .status-text {
+  color: #d63031;
+}

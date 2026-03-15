@@ -8,7 +8,10 @@ Page({
    */
   data: {
     visitorInfo: {},
-    qrcodeSize: 200 // 二维码尺寸（rpx转px后的实际尺寸）
+    qrcodeSize: 200, // 二维码尺寸（rpx转px后的实际尺寸）
+    statusIcon: '',
+    statusText: '',
+    validityText: ''
   },
 
   /**
@@ -32,6 +35,12 @@ Page({
         if (!visitorInfo.contactPhone) {
           visitorInfo.contactPhone = '未填写';
         }
+        
+        // 设置状态信息
+        this.setStatusInfo(visitorInfo.status || 'pending');
+        
+        // 设置有效期信息
+        this.setValidityInfo(visitorInfo.arrivalTime);
         
         this.setData({
           visitorInfo
@@ -157,6 +166,92 @@ Page({
         });
       }
     });
+  },
+
+  /**
+   * 设置状态信息
+   */
+  setStatusInfo(status) {
+    let statusIcon = '';
+    let statusText = '';
+    
+    switch(status) {
+      case 'pending':
+        statusIcon = '⏳';
+        statusText = '待审核';
+        break;
+      case 'approved':
+      case 'checked-in':
+        statusIcon = '✓';
+        statusText = '已通过';
+        break;
+      case 'rejected':
+        statusIcon = '✕';
+        statusText = '已拒绝';
+        break;
+      case 'checked-out':
+        statusIcon = '✓';
+        statusText = '已完成';
+        break;
+      default:
+        statusIcon = '⏳';
+        statusText = '待审核';
+    }
+    
+    this.setData({
+      statusIcon,
+      statusText
+    });
+  },
+
+  /**
+   * 设置有效期信息
+   */
+  setValidityInfo(arrivalTime) {
+    if (!arrivalTime) {
+      return;
+    }
+    
+    try {
+      // 解析预计到访时间
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      
+      // 获取预计到访日期（假设格式为 "HH:MM"）
+      const [hours, minutes] = arrivalTime.split(':').map(Number);
+      const arrivalDate = new Date(today);
+      arrivalDate.setHours(hours, minutes, 0, 0);
+      
+      // 计算有效期（当天23:59:59）
+      const validUntil = new Date(today);
+      validUntil.setHours(23, 59, 59, 999);
+      
+      // 判断是否当天有效
+      if (now <= validUntil) {
+        const hoursLeft = Math.floor((validUntil - now) / (1000 * 60 * 60));
+        const minutesLeft = Math.floor(((validUntil - now) % (1000 * 60 * 60)) / (1000 * 60));
+        
+        let validityText = '本凭证当天有效';
+        if (hoursLeft > 0) {
+          validityText += `（剩余${hoursLeft}小时）`;
+        } else if (minutesLeft > 0) {
+          validityText += `（剩余${minutesLeft}分钟）`;
+        }
+        
+        this.setData({
+          validityText
+        });
+      } else {
+        this.setData({
+          validityText: '本凭证已过期'
+        });
+      }
+    } catch (error) {
+      console.error('计算有效期失败：', error);
+      this.setData({
+        validityText: '本凭证当天有效'
+      });
+    }
   },
 
   /**

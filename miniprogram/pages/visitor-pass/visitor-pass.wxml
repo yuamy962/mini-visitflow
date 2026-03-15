@@ -11,6 +11,18 @@
       <text class="title-text">访客电子凭证</text>
     </view>
     
+    <!-- 状态标签 -->
+    <view class="status-badge status-{{visitorInfo.status}}">
+      <text class="status-icon">{{statusIcon}}</text>
+      <text class="status-text">{{statusText}}</text>
+    </view>
+    
+    <!-- 有效期提示 -->
+    <view class="validity-notice" wx:if="{{validityText}}">
+      <text class="validity-icon">⏰</text>
+      <text class="validity-text">{{validityText}}</text>
+    </view>
+    
     <!-- 访客信息 -->
     <view class="info-section">
       <view class="info-item">

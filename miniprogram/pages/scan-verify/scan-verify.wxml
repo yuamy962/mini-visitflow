@@ -83,15 +83,25 @@
 
     <!-- 操作按钮 -->
     <view class="action-buttons">
-      <button 
-        wx:if="{{visitor.status === 'pending'}}" 
-        class="btn-primary" 
-        bindtap="onCheckIn"
-        disabled="{{submitting}}"
-      >
-        {{submitting ? '处理中...' : '✓ 确认入内'}}
-      </button>
+      <!-- 待审核状态：显示通过和拒绝按钮 -->
+      <view wx:if="{{visitor.status === 'pending'}}" class="button-group">
+        <button 
+          class="btn-success" 
+          bindtap="onCheckIn"
+          disabled="{{submitting}}"
+        >
+          {{submitting ? '处理中...' : '✓ 通过并入内'}}
+        </button>
+        <button 
+          class="btn-reject" 
+          bindtap="onReject"
+          disabled="{{submitting}}"
+        >
+          {{submitting ? '处理中...' : '✕ 拒绝访问'}}
+        </button>
+      </view>
       
+      <!-- 已入内状态：显示确认离开按钮 -->
       <button 
         wx:if="{{visitor.status === 'checked-in'}}" 
         class="btn-secondary" 
@@ -100,6 +110,12 @@
       >
         {{submitting ? '处理中...' : '→ 确认离开'}}
       </button>
+      
+      <!-- 已拒绝状态：显示提示信息 -->
+      <view wx:if="{{visitor.status === 'rejected'}}" class="rejected-notice">
+        <text class="rejected-icon">🚫</text>
+        <text class="rejected-text">该访客已被拒绝访问</text>
+      </view>
       
       <button class="btn-back-outline" bindtap="onBack">返回管理后台</button>
     </view>

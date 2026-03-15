@@ -60,6 +60,68 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* 状态标签 */
+.status-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15rpx 30rpx;
+  border-radius: 50rpx;
+  margin: 20rpx auto 30rpx;
+  width: fit-content;
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+}
+
+.status-approved,
+.status-checked-in {
+  background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+}
+
+.status-rejected {
+  background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+}
+
+.status-checked-out {
+  background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+}
+
+.status-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 有效期提示 */
+.validity-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-radius: 15rpx;
+  border-left: 6rpx solid #667eea;
+  margin-bottom: 30rpx;
+}
+
+.validity-icon {
+  font-size: 32rpx;
+  margin-right: 15rpx;
+}
+
+.validity-text {
+  font-size: 26rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
 /* 信息区域 */
 .info-section {
   margin-bottom: 50rpx;

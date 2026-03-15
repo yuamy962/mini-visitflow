@@ -3,7 +3,7 @@
 const STATUS_CONFIG = {
   'pending': {
     icon: '⏰',
-    text: '待入内'
+    text: '待审核'
   },
   'checked-in': {
     icon: '✅',
@@ -12,6 +12,10 @@ const STATUS_CONFIG = {
   'checked-out': {
     icon: '👋',
     text: '已离开'
+  },
+  'rejected': {
+    icon: '❌',
+    text: '已拒绝'
   }
 };
 
@@ -136,6 +140,23 @@ Page({
       success: async (res) => {
         if (res.confirm) {
           await this.updateVisitorStatus('checked-out');
+        }
+      }
+    });
+  },
+
+  // 拒绝访问
+  async onReject() {
+    if (this.data.submitting) return;
+
+    wx.showModal({
+      title: '拒绝访问',
+      content: `确认拒绝访客 ${this.data.visitor.name} 的访问申请？`,
+      confirmText: '确认拒绝',
+      confirmColor: '#d63031',
+      success: async (res) => {
+        if (res.confirm) {
+          await this.updateVisitorStatus('rejected');
         }
       }
     });
