@@ -180,14 +180,85 @@ Page({
     });
   },
 
-  // 导出Excel（提示功能）
-  onExport() {
-    wx.showModal({
-      title: '导出功能',
-      content: '此功能需要后续开发云函数来生成Excel文件。目前可以通过云开发控制台手动导出数据。',
-      showCancel: false,
-      confirmText: '知道了'
-    });
+  // 导出CSV
+  async onExport() {
+    if (this.data.visitorList.length === 0) {
+      wx.showToast({
+        title: '暂无数据可导出',
+        icon: 'none'
+      });
+      return;
+    }
+
+    wx.showLoading({ title: '导出中...' });
+    
+    try {
+      const result = await wx.cloud.callFunction({
+        name: 'exportVisitors',
+        data: {
+          date: this.data.selectedDate,
+          orgId: 'default'
+        }
+      });
+      
+      wx.hideLoading();
+      
+      if (result.result.success) {
+        const { data, count, filename } = result.result;
+        
+        // 将CSV数据写入临时文件
+        const fs = wx.getFileSystemManager();
+        const filePath = `${wx.env.USER_DATA_PATH}/${filename}`;
+        
+        fs.writeFile({
+          filePath: filePath,
+          data: data,
+          encoding: 'utf8',
+          success: () => {
+            // 分享文件
+            wx.shareFileMessage({
+              filePath: filePath,
+              fileName: filename,
+              success: () => {
+                wx.showToast({
+                  title: `已导出${count}条记录`,
+                  icon: 'success'
+                });
+              },
+              fail: (err) => {
+                console.error('分享文件失败：', err);
+                // 如果分享失败，提示用户可以通过其他方式导出
+                wx.showModal({
+                  title: '导出成功',
+                  content: `已生成${count}条记录的CSV文件。\n\n由于小程序限制，请通过以下方式获取：\n1. 联系管理员从云数据库导出\n2. 使用电脑端管理后台`,
+                  showCancel: false,
+                  confirmText: '知道了'
+                });
+              }
+            });
+          },
+          fail: (err) => {
+            console.error('写入文件失败：', err);
+            wx.showToast({
+              title: '导出失败',
+              icon: 'none'
+            });
+          }
+        });
+      } else {
+        wx.showToast({
+          title: result.result.message || '导出失败',
+          icon: 'none'
+        });
+      }
+    } catch (error) {
+      wx.hideLoading();
+      console.error('导出失败：', error);
+      wx.showToast({
+        title: '导出失败，请重试',
+        icon: 'none'
+      });
+    }
   },
 
   // 下拉刷新
